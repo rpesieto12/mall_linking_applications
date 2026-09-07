@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: my-app
+metadata:
+  template: custom-app-template
+infra:
+  provider: bicep
+
+services:
+  # Web Frontend Configuration
+  web:
+    project: ./src/web
+    language: js # Options: js, ts, python, dotnet, java
+    host: appservice # Options: appservice, containerapp, staticwebapp
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
+
+  # Backend API Configuration
+  api:
+    project: ./src/api
+    language: python # Options: python, js, ts, dotnet, java
+    host: containerapp # Options: containerapp, appservice, function
